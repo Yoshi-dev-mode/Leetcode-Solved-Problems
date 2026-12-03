@@ -1,64 +1,61 @@
+
 #include <iostream>
 #include <unordered_map>
 #include <algorithm>
+#include <string>
 
 using namespace std;
 
 class Solution {
 public:
+    // Finds the length of the longest substring without repeating characters.
     int lengthOfLongestSubstring(string s) {
-        unordered_map<char,int> c;
 
+        // Stores each character and its most recent index.
+        unordered_map<char, int> charIndex;
+
+        // Left pointer marks the beginning of the sliding window.
         int left = 0;
+
+        // Stores the maximum substring length found.
         int maxLength = 0;
 
-        for(int right = 0; right < s.length(); right++){
-            
+        // Right pointer expands the sliding window.
+        for (int right = 0; right < s.length(); right++) {
+
             char currentVal = s[right];
-            if(c.count(currentVal) && c[currentVal] >= left){
-                left = c[currentVal] + 1;
+
+            // Check if the current character was previously encountered
+            // within the current sliding window.
+            if (charIndex.count(currentVal) && charIndex[currentVal] >= left) {
+
+                // Move the left pointer past the previous occurrence
+                // to ensure that the substring has unique characters.
+                left = charIndex[currentVal] + 1;
             }
-            c[currentVal] = right;
+
+            // Update the most recent index of the current character.
+            charIndex[currentVal] = right;
+
+            // Calculate the current window length and update the maximum.
             maxLength = max(maxLength, (right - left) + 1);
         }
 
+        // Return the longest substring length without repeating characters.
         return maxLength;
     }
 };
 
+int main() {
 
-// class Solution {
-// public:
-//     int lengthOfLongestSubstring(string s) {
-//         int n = s.size();
-//         vector<int> v(128, -1);
-
-//         int ans = 0;
-//         int tp = 0, prev = -1;
-
-//         for (int i = 0; i < n; i++) {
-//             char t=s[i];
-
-//             if (v[t] == -1 || v[t] < prev) {
-//                 tp++;
-//                 v[t] = i;
-//             }
-//             else {
-//                 ans = max(ans, tp);
-//                 tp = i - v[t];
-//                 prev = v[t] + 1;
-//                 v[t] = i;
-//             }
-//         }
-
-//         ans = max(ans, tp);
-//         return ans;
-//     }
-// };
-int main(){
     Solution solution;
 
+    // Sample input.
     string letters = "pwwkew";
-    
-    cout << solution.lengthOfLongestSubstring(letters);
+
+    // Display the length of the longest substring.
+    cout << "Input: " << letters << endl;
+    cout << "Output: " << solution.lengthOfLongestSubstring(letters) << endl;
+
+    return 0;
 }
