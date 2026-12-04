@@ -6,6 +6,30 @@
 
 using namespace std;
 
+    // Time Complexity: O(n * k log k)
+    //
+    // n = number of strings in the input vector.
+    // k = maximum length of a string.
+    //
+    // - Iterating through all strings takes O(n).
+    // - Copying each string takes O(k).
+    // - Sorting each string takes O(k log k).
+    // - Hashing each sorted key takes O(k).
+    // - Transferring all groups to the result takes O(n * k).
+    //
+    // Since sorting dominates the operations,
+    // the overall time complexity is O(n * k log k).
+    //
+    // Space Complexity: O(n * k)
+    //
+    // - The unordered_map stores sorted keys and original strings.
+    // - The result vector stores all grouped anagrams.
+    // - The temporary sorted key requires O(k) space.
+    //
+    // Therefore, the overall space complexity is O(n * k).
+    //
+    // Note: Hash map operations assume average-case performance.
+    
 class Solution
 {
 public:
