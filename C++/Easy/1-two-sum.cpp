@@ -38,3 +38,34 @@ public:
         return {};
     }
 };
+
+int main()
+{
+    // Create an instance of the Solution class.
+    Solution solution;
+
+    // Initialize the array and target value.
+    vector<int> nums = {2, 7, 11, 15};
+    int target = 9;
+
+    // Call the twoSum function and store the returned indices.
+    vector<int> result = solution.twoSum(nums, target);
+
+    // Display the result if a valid pair is found.
+    if (!result.empty())
+    {
+        cout << "Target: " << target << endl;
+
+        cout << "Indices: [" << result[0] << ", "
+             << result[1] << "]" << endl;
+
+        cout << "Values: " << nums[result[0]] << " + "
+             << nums[result[1]] << " = " << target << endl;
+    }
+    else
+    {
+        cout << "No valid pair found." << endl;
+    }
+
+    return 0;
+}
