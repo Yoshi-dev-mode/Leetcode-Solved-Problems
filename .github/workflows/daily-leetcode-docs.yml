@@ -1,0 +1,28 @@
+name: Daily LeetCode Docs
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 11:00 AM Philippine time (UTC+8)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-leetcode-docs-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply one reviewed documentation update
+        env:
+          COMMIT_EMAIL: ${{ vars.LEETCODE_COMMIT_EMAIL }}
+        run: bash .github/scripts/publish-leetcode-docs.sh

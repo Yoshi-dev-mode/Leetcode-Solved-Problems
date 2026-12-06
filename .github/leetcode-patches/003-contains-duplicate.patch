@@ -1,0 +1,65 @@
+Subject: docs(contains-duplicate): explain the set-size comparison
+
+diff --git a/python/Easy/217-contains-duplicate.py b/python/Easy/217-contains-duplicate.py
+--- a/python/Easy/217-contains-duplicate.py
++++ b/python/Easy/217-contains-duplicate.py
+@@ -1,46 +1,18 @@
++"""LeetCode 217: Contains Duplicate | Easy | Hash set
++
++Return True if any value occurs at least twice.
++
++A set keeps one copy of each distinct value. If the set is shorter
++than the list, at least one number appeared more than once.
++For [5, 2, 5], the list has three entries but the set {2, 5} has two,
++so return True. For [5, 2, 7], both sizes are three, so return False.
++
++Time: O(n) on average to build the set. Extra space: O(n) if all
++values differ. This version always builds the entire set; a seen-set
++loop could return as soon as it encounters a repeated value.
+ """
+-
+-TIME AND SPACE COMPLEXITY = O(n)
+-
+-"""
+-
+-
+-"""
+-Importance of a set:
+-    1.Stores unique values only
+-    2. Automatically removes duplicates
+-    3. Uses hashing, just like dictionaries
+-"""
+-
+-# class Solution(object):
+-#     def containsDuplicate(self, nums):
+-#         map = {}                     # Dictionary to store seen numbers
+-#         for i, v in enumerate(nums): # Loop through nums with index and value
+-#             if nums[i] in map:       # Check if current number already exists
+-#                 return True          # Duplicate found
+-#             map[v] = i               # Store number with its index
+-#         return False                 # No duplicates found
+-
+-
+-# class Solution(object):
+-#     def containsDuplicate(self, nums):
+-#         a = set(nums)               # Convert list to a set (removes duplicates)
+-#         if len(a) == len(nums):     # Compare lengths
+-#             return False            # No duplicates
+-#         else:
+-#             return True             # Duplicates exist
+-
+-
+-
+-# BEST APPROACH - MORE CLEANER VERSION
+ 
+ class Solution(object):
+     def containsDuplicate(self, nums):
++        # Compare the number of distinct values with the input length.
+         return len(set(nums)) != len(nums)
+-    
+-
+-
+-
+-
+-
+-   
