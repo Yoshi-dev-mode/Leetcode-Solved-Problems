@@ -1,0 +1,37 @@
+Subject: docs(customer-wealth): clarify mutation and sorting costs
+
+diff --git a/python/Easy/1672-richest-customer-wealth.py b/python/Easy/1672-richest-customer-wealth.py
+index 1539469..ad68247 100644
+--- a/python/Easy/1672-richest-customer-wealth.py
++++ b/python/Easy/1672-richest-customer-wealth.py
+@@ -1,22 +1,13 @@
+ class Solution(object):
+     def maximumWealth(self, accounts):
+-        # LeetCode Problem: 1672. Richest Customer Wealth
+-        # --------------------------------------------------
+-        # Given a 2D list 'accounts' where each sublist represents the money in each bank account 
+-        # of a customer, this function computes the maximum total wealth among all customers.
+-        #
+-        # Approach:
+-        # - Iterate through each customer (row in 'accounts')
+-        # - Replace each row with the sum of that customer's accounts
+-        # - Sort the list and return the largest total wealth
+-        #
+-        # Time Complexity: O(n log n) due to sorting
+-        # Space Complexity: O(1) (in-place modification)
+-        #
+-        # Example:
+-        # Input: accounts = [[1,2,3],[3,2,1]]
+-        # Output: 6
+-        # Explanation: Both customers have wealth = 6, so the maximum is 6.
++        # Sum each customer's row in place, sort the resulting totals,
++        # and return the largest total at the last position.
++        # Example: [[1, 2], [4, 0]] becomes [3, 4], so return 4.
++        # The original rows are replaced, so callers lose that breakdown.
++        # For m customers and n entries per customer, time is
++        # O(m*n + m*log m): summing visits all entries, then sorting
++        # orders m totals. CPython's in-place sort can use O(m) extra space.
++        # A running maximum could avoid sorting and preserve the input.
+ 
+         for i in range(len(accounts)):
+             accounts[i] = sum(accounts[i])  # fixed inner sum
