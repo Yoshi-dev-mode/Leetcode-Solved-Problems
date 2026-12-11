@@ -1,3 +1,10 @@
+# LeetCode 35: Search Insert Position | Binary search
+# In this sorted list of distinct values, all indices below left contain
+# values smaller than target; all indices above right contain larger values.
+# The loop tests the remaining closed interval [left, right].
+# Trace: [1, 3, 5, 6], target 4. First, 3 is too small, so left becomes 2.
+# Next, 5 is too large, so right becomes 1. The interval is now empty;
+# left = 2 is where 4 belongs. A target larger than every value returns n.
 
 class Solution(object):
     def searchInsert(self, nums, target):
