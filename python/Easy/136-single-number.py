@@ -1,3 +1,8 @@
+# Pattern: XOR cancels matching pairs even when they are far apart.
+# XOR is associative and commutative, so the cancellation order doesn't matter.
+# Trace: [4, 1, 4] gives accumulator values 4, 5, then 1.
+# In binary: 100 XOR 001 = 101, then 101 XOR 100 = 001.
+# This finds one unpaired value under the problem's exact-pair guarantee.
 
 """
 LeetCode 136 - Single Number
