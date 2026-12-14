@@ -1,0 +1,15 @@
+Subject: docs(reverse-linked-list): trace the reversed prefix and untouched suffix
+
+diff --git a/python/Easy/206-reverse-linked-list.py b/python/Easy/206-reverse-linked-list.py
+--- a/python/Easy/206-reverse-linked-list.py
++++ b/python/Easy/206-reverse-linked-list.py
+@@ -37,6 +37,9 @@
+         # Start at the first node of the linked list.
+         curr = head
+ 
++        # Before each step, prev heads the reversed prefix and curr
++        # heads the untouched suffix. For 1 -> 2 -> 3, after two steps
++        # prev heads 2 -> 1 -> None and curr still points to 3.
+         # Continue until we reach the end of the list.
+         while curr:
+
