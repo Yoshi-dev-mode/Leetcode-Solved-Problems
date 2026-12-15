@@ -6,6 +6,13 @@
  * Approach: Binary Search (STL)
  * Language: C++
  *
+ * On sorted input, lower_bound finds the first value >= target;
+ * upper_bound finds the first value > target. Subtract begin() to get
+ * the indices. All matches lie between those boundaries, so subtract
+ * one from the upper boundary to get the last matching index.
+ * Trace: [5, 7, 7, 8, 8, 10], target 8 -> boundaries 3 and 5 -> [3, 4].
+ * For target 6, lower_bound lands on 7, which is why the equality check matters.
+ *
  * Time Complexity: O(log n)
  * Space Complexity: O(1)
  */
