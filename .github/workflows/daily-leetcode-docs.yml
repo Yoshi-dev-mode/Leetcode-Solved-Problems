@@ -2,7 +2,7 @@ name: Daily LeetCode Docs
 
 on:
   schedule:
-    - cron: '0 3 * * *' # 11:00 AM Philippine time (UTC+8)
+    - cron: '0 1 * * *' # 9:00 AM Philippine time (UTC+8)
   workflow_dispatch:
 
 permissions:

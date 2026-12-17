@@ -1,0 +1,15 @@
+Subject: docs(max-depth-binary-tree): explain post-order recursion and leaf base case
+
+diff --git a/python/Easy/104-maximum-depth-of-binary-tree.py b/python/Easy/104-maximum-depth-of-binary-tree.py
+--- a/python/Easy/104-maximum-depth-of-binary-tree.py
++++ b/python/Easy/104-maximum-depth-of-binary-tree.py
+@@ -43,6 +43,9 @@ class Solution:
+             int: The maximum depth of the tree.
+         """
+ 
++        # Post-order DFS: compute both child depths before combining them.
++        # A leaf node gets 0 from both None children and returns 1 + max(0, 0) = 1.
++        # Call-stack space is O(log n) for a balanced tree and O(n) if skewed.
+         # Base case: An empty tree has a depth of 0.
+         if root is None:
+             return 0

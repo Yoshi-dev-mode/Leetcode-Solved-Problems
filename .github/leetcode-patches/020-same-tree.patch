@@ -1,0 +1,15 @@
+Subject: docs(same-tree): explain base-case ordering and short-circuit DFS
+
+diff --git a/python/Easy/100-same-tree.py b/python/Easy/100-same-tree.py
+--- a/python/Easy/100-same-tree.py
++++ b/python/Easy/100-same-tree.py
+@@ -51,6 +51,9 @@ class Solution(object):
+                   and corresponding node values; otherwise False.
+         """
+ 
++        # Base-case order matters: check `both None` before `either None` so
++        # matching empty children return True. Below, Python's `and` also
++        # short-circuits right-subtree traversal if the left subtrees differ.
+         # Base case 1:
+         # If both nodes are None, their subtrees are identical.
+         if p is None and q is None:

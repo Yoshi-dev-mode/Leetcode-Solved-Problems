@@ -1,0 +1,16 @@
+Subject: docs(daily-temperatures): explain the amortized O(n) monotonic decreasing stack invariant
+
+diff --git a/C++/Medium/739-daily-temperatures.cpp b/C++/Medium/739-daily-temperatures.cpp
+--- a/C++/Medium/739-daily-temperatures.cpp
++++ b/C++/Medium/739-daily-temperatures.cpp
+@@ -91,6 +91,10 @@ public:
+         // that are still waiting for a warmer temperature.
+         stack<int> st;
+ 
++        // Monotonic stack invariant: temperatures at stacked indices are
++        // non-increasing from bottom to top. Even with a nested while loop,
++        // each index is pushed once and popped at most once, guaranteeing
++        // amortized O(n) total time (at most 2n stack operations).
+         // Traverse the temperatures from left to right.
+         for (int right = 0; right < temperatures.size(); right++) {
+ 
