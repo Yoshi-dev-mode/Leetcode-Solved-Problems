@@ -1,0 +1,15 @@
+Subject: docs(remove-nth-from-end): explain the n-node gap invariant and dummy-head edge case
+
+diff --git a/C++/Medium/19-remove-nth-node-from-end-of-list.cpp b/C++/Medium/19-remove-nth-node-from-end-of-list.cpp
+--- a/C++/Medium/19-remove-nth-node-from-end-of-list.cpp
++++ b/C++/Medium/19-remove-nth-node-from-end-of-list.cpp
+@@ -49,6 +49,9 @@ public:
+ 
+         // Move both pointers together until fast reaches the last node.
+         // slow will then point to the node before the target node.
++        // Fixed-gap invariant: `fast` stays exactly `n` nodes ahead of `slow`.
++        // When `fast` reaches the last node, `slow` sits right before the
++        // target node—and the dummy node makes deleting the head work identically.
+         while (fast->next != nullptr) {
+             fast = fast->next;
+             slow = slow->next;

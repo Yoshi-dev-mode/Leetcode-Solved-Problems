@@ -1,0 +1,15 @@
+Subject: docs(reverse-linked-list-cpp): explain the three-pointer reversal invariant
+
+diff --git a/C++/Easy/206-reverse-linked-list.cpp b/C++/Easy/206-reverse-linked-list.cpp
+--- a/C++/Easy/206-reverse-linked-list.cpp
++++ b/C++/Easy/206-reverse-linked-list.cpp
+@@ -39,6 +39,9 @@ public:
+         // Start at the head of the list.
+         ListNode* curr = head;
+ 
++        // Loop invariant: `prev` heads the already-reversed prefix and `curr`
++        // heads the remaining suffix. Saving `curr->next` before rewiring
++        // `curr->next = prev` keeps the rest of the list reachable in O(1) space.
+         while (curr != nullptr)
+         {
+             // Save the next node before changing curr->next.

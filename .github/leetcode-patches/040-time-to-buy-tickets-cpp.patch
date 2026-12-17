@@ -1,0 +1,15 @@
+Subject: docs(buy-tickets): explain how the queue simulates round-robin ticket turns
+
+diff --git a/C++/Easy/2073-time-needed-to-buy-tickets.cpp b/C++/Easy/2073-time-needed-to-buy-tickets.cpp
+--- a/C++/Easy/2073-time-needed-to-buy-tickets.cpp
++++ b/C++/Easy/2073-time-needed-to-buy-tickets.cpp
+@@ -26,6 +26,9 @@ public:
+         int seconds = 0;
+ 
+         // Simulate the ticket-buying process.
++        // FIFO queue simulation: each pop represents one 1-second turn at the
++        // front of the line. Storing indices instead of counts lets us track
++        // person `k` and stop immediately when `tickets[k]` reaches 0.
+         while (!q.empty()) {
+             // Get the person at the front of the queue.
+             int person = q.front();

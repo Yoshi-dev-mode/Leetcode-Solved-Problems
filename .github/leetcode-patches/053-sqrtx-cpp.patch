@@ -1,0 +1,15 @@
+Subject: docs(sqrtx): explain why mid <= x / mid prevents integer overflow
+
+diff --git a/C++/Easy/69-sqrtx.cpp b/C++/Easy/69-sqrtx.cpp
+--- a/C++/Easy/69-sqrtx.cpp
++++ b/C++/Easy/69-sqrtx.cpp
+@@ -32,6 +32,9 @@ public:
+         int answer = 0;
+ 
+         // Continue while the search range is valid
++        // Comparing `mid <= x / mid` is algebraically equivalent to
++        // `mid * mid <= x` for positive `mid`, but never overflows 32-bit int.
++        // Recording `answer = mid` whenever it fits tracks floor(sqrt(x)).
+         while (left <= right) {
+ 
+             // Calculate the middle value

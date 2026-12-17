@@ -1,0 +1,15 @@
+Subject: docs(preorder-cpp): explain root-left-right order and vector-concatenation cost
+
+diff --git a/C++/Easy/144-binary-tree-preorder-traversal.cpp b/C++/Easy/144-binary-tree-preorder-traversal.cpp
+--- a/C++/Easy/144-binary-tree-preorder-traversal.cpp
++++ b/C++/Easy/144-binary-tree-preorder-traversal.cpp
+@@ -61,6 +61,9 @@ public:
+         vector<int> res;
+ 
+         // Step 1: Visit the root.
++        // Pre-order visits Root -> Left -> Right, which is useful for copying
++        // or serializing a tree. Note: merging child vectors at each level
++        // copies elements repeatedly; passing `res` by reference achieves O(n).
+         res.push_back(root->val);
+ 
+         // Step 2: Traverse the left subtree recursively.

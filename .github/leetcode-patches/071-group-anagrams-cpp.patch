@@ -1,0 +1,15 @@
+Subject: docs(group-anagrams): explain canonical sorted keys for hash-map bucketing
+
+diff --git a/C++/Medium/49-group-anagrams.cpp b/C++/Medium/49-group-anagrams.cpp
+--- a/C++/Medium/49-group-anagrams.cpp
++++ b/C++/Medium/49-group-anagrams.cpp
+@@ -53,6 +53,9 @@ public:
+         unordered_map<string, vector<string>> map;
+ 
+         // Go through every word in the input vector.
++        // Canonical-key hashing: all anagrams share the exact same sorted
++        // character sequence (e.g., "eat", "tea", "ate" -> "aet"). Sorting
++        // each word of length k takes O(k log k), giving O(n * k log k) total.
+         for(string word: strs){
+ 
+             // Make a copy of the current word.

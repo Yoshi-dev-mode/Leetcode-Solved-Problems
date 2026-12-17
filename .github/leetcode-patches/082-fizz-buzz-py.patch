@@ -1,0 +1,15 @@
+Subject: docs(fizz-buzz): explain why string concatenation avoids a separate % 15 branch
+
+diff --git a/python/Easy/412-fizz-buzz.py b/python/Easy/412-fizz-buzz.py
+--- a/python/Easy/412-fizz-buzz.py
++++ b/python/Easy/412-fizz-buzz.py
+@@ -17,6 +17,9 @@
+ class Solution:
+     def fizzBuzz(self, n):
+         answer = []
++        # Composable rule pattern: appending "Fizz" and "Buzz" independently
++        # automatically handles multiples of 15 ("FizzBuzz") and scales cleanly
++        # if new divisors are added; `s or str(i)` falls back when `s` is empty.
+         for i in range(1, n + 1):
+             s = ""
+             if i % 3 == 0:

@@ -1,0 +1,15 @@
+Subject: docs(b-tree): explain proactive node splitting and minimum-degree t bounds
+
+diff --git a/python/binary_trees/b-tree-implementation.py b/python/binary_trees/b-tree-implementation.py
+--- a/python/binary_trees/b-tree-implementation.py
++++ b/python/binary_trees/b-tree-implementation.py
+@@ -16,6 +16,9 @@ class BTree:
+     # Insert a key
+     def insert(self, k):
+         root = self.root
++        # B-Tree invariant (minimum degree t): every non-root node holds
++        # between t - 1 and 2t - 1 keys. Splitting full nodes proactively on
++        # the way down guarantees insertion finishes in a single O(log_t n) pass.
+         if len(root.keys) == (2 * self.t) - 1:
+             temp = BTreeNode()
+             self.root = temp

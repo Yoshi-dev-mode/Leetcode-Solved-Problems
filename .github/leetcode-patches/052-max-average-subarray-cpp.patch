@@ -1,0 +1,15 @@
+Subject: docs(max-average-subarray): explain why maximizing sum avoids repeated floating-point division
+
+diff --git a/C++/Easy/643-maximum-average-subarray-I.cpp b/C++/Easy/643-maximum-average-subarray-I.cpp
+--- a/C++/Easy/643-maximum-average-subarray-I.cpp
++++ b/C++/Easy/643-maximum-average-subarray-I.cpp
+@@ -51,6 +51,9 @@ public:
+         We remove nums[i - k] and add nums[i].
+         */
+ 
++        // Fixed-size sliding window: each step updates `wSum` in O(1) by
++        // dropping `nums[i - k]` and adding `nums[i]`. Dividing by `k` only
++        // once at the end avoids repeated floating-point work and rounding error.
+         for (int i = k; i < nums.size(); i++)
+         {
+             // Remove the element that is leaving the window

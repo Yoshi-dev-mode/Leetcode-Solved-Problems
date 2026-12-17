@@ -1,0 +1,15 @@
+Subject: docs(postorder-cpp): explain why children finish before root in post-order DFS
+
+diff --git a/C++/Easy/145-binary-tree-postorder-traversal.cpp b/C++/Easy/145-binary-tree-postorder-traversal.cpp
+--- a/C++/Easy/145-binary-tree-postorder-traversal.cpp
++++ b/C++/Easy/145-binary-tree-postorder-traversal.cpp
+@@ -39,6 +39,9 @@ public:
+         vector<int> res;
+ 
+         // Step 1: Recursively traverse the left subtree.
++        // Post-order visits Left -> Right -> Root, so every child is processed
++        // before its parent (ideal for deleting trees or bottom-up DP).
++        // Using a shared output vector by reference avoids repeated copies.
+         vector<int> left = postorderTraversal(root->left);
+ 
+         // Append the left subtree's values to the result.

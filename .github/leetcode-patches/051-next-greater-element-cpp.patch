@@ -1,0 +1,15 @@
+Subject: docs(next-greater-element): explain how a monotonic decreasing stack precomputes answers in O(n)
+
+diff --git a/C++/Easy/496-next-greater-element-I.cpp b/C++/Easy/496-next-greater-element-I.cpp
+--- a/C++/Easy/496-next-greater-element-I.cpp
++++ b/C++/Easy/496-next-greater-element-I.cpp
+@@ -81,6 +81,9 @@ public:
+         stack<int> st;
+ 
+         // Process nums2 from left to right.
++        // Monotonic decreasing stack: each element in nums2 is pushed once and
++        // popped at most once when a larger value arrives. Precomputing all
++        // answers into `mp` reduces total time from O(m * n) to O(m + n).
+         for (int num : nums2) {
+ 
+             /*

@@ -1,0 +1,15 @@
+Subject: docs(min-window-substring): explain signed frequency deficits and amortized O(n) shrinking
+
+diff --git a/C++/Hard/76-minimum-window-substring.cpp b/C++/Hard/76-minimum-window-substring.cpp
+--- a/C++/Hard/76-minimum-window-substring.cpp
++++ b/C++/Hard/76-minimum-window-substring.cpp
+@@ -53,6 +53,9 @@ public:
+         int requirement = t.size();
+ 
+         // Expand the window by moving the right pointer.
++        // Frequency-deficit invariant: `freq[c] > 0` means we still need `c`,
++        // `freq[c] == 0` means exact match, and `freq[c] < 0` means surplus.
++        // Both `left` and `right` move forward at most |s| times -> O(|s| + |t|).
+         for (int right = 0; right < s.size(); right++) {
+ 
+             // If the current character is still needed,

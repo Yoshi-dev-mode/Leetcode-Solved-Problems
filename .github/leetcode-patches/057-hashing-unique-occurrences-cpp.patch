@@ -1,0 +1,15 @@
+Subject: docs(hashing-unique-occurrences): explain frequency-map to hash-set uniqueness verification
+
+diff --git a/C++/Easy/hashing_algorithm/1207-unique-number-of-occurrences.cpp b/C++/Easy/hashing_algorithm/1207-unique-number-of-occurrences.cpp
+--- a/C++/Easy/hashing_algorithm/1207-unique-number-of-occurrences.cpp
++++ b/C++/Easy/hashing_algorithm/1207-unique-number-of-occurrences.cpp
+@@ -54,6 +54,9 @@ public:
+ 
+         // Step 2: Create a set to track previously encountered frequencies.
+         // A set allows us to check whether a frequency already exists.
++        // Frequency uniqueness check: the hash map aggregates counts in O(n)
++        // average time, and inserting each count into a hash set detects any
++        // duplicate frequency on the first collision without sorting.
+         unordered_set<int> seen;
+ 
+         // Step 3: Examine the frequency of each distinct number.

@@ -1,0 +1,15 @@
+Subject: docs(contains-duplicate-cpp): explain early-exit hashing vs. sorting trade-off
+
+diff --git a/C++/Easy/217-contains-duplicate.cpp b/C++/Easy/217-contains-duplicate.cpp
+--- a/C++/Easy/217-contains-duplicate.cpp
++++ b/C++/Easy/217-contains-duplicate.cpp
+@@ -45,6 +45,9 @@ public:
+         unordered_set<int> s; // {1,2,3,4,5.....}
+ 
+         // Go through every element in the array.
++        // Space-time trade-off: `unordered_set` uses O(n) extra memory to
++        // detect duplicates in O(n) average time with an immediate early exit,
++        // compared to O(n log n) time and O(1) extra space when sorting in-place.
+         for (int i = 0; i < nums.size(); i++)
+         {
+             // Check whether nums[i] already exists in the set.

@@ -1,0 +1,15 @@
+Subject: docs(max-consecutive-ones-iii): explain why the sliding window runs in O(n) despite nested while
+
+diff --git a/C++/Medium/1004-max-consecutive-ones-III.cpp b/C++/Medium/1004-max-consecutive-ones-III.cpp
+--- a/C++/Medium/1004-max-consecutive-ones-III.cpp
++++ b/C++/Medium/1004-max-consecutive-ones-III.cpp
+@@ -46,6 +46,9 @@ public:
+         int zeros = 0;
+ 
+         // Expand the window by moving the right pointer.
++        // Variable sliding-window invariant: after the inner `while`, the
++        // subarray nums[left..right] contains at most `k` zeros. Since `left`
++        // only ever advances, total inner iterations across the whole run <= n.
+         for (int right = 0; right < nums.size(); right++) {
+ 
+             // If the current element is zero,

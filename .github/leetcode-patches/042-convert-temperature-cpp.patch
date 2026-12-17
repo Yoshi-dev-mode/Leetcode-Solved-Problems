@@ -1,0 +1,14 @@
+Subject: docs(convert-temperature): explain constant-time arithmetic and double precision
+
+diff --git a/C++/Easy/2469-convert-the-temperature.cpp b/C++/Easy/2469-convert-the-temperature.cpp
+--- a/C++/Easy/2469-convert-the-temperature.cpp
++++ b/C++/Easy/2469-convert-the-temperature.cpp
+@@ -28,6 +28,8 @@ public:
+     vector<double> convertTemperature(double celsius)
+     {
+         // Convert Celsius to Kelvin by adding 273.15.
++        // Direct O(1) formula evaluation using `double` (64-bit IEEE 754)
++        // to preserve the required 1e-5 precision without rounding drift.
+         double kelvin = celsius + 273.15;
+ 
+         // Convert Celsius to Fahrenheit using the formula.

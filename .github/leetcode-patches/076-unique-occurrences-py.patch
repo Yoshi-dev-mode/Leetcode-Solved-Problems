@@ -1,0 +1,15 @@
+Subject: docs(unique-occurrences-py): explain dictionary counting plus set uniqueness check
+
+diff --git a/python/Easy/1207-unique-number-of-occurrences.py b/python/Easy/1207-unique-number-of-occurrences.py
+--- a/python/Easy/1207-unique-number-of-occurrences.py
++++ b/python/Easy/1207-unique-number-of-occurrences.py
+@@ -19,6 +19,9 @@ class Solution:
+             frequency[num] = frequency.get(num, 0) + 1
+ 
+         # Step 2: Store frequencies we've already encountered.
++        # Two-step hashing pattern: `frequency` counts each value in O(n),
++        # and `seen` verifies all counts are distinct in O(k) average time
++        # (alternatively: `len(frequency) == len(set(frequency.values()))`).
+         seen = set()
+ 
+         # Step 3: Check whether each frequency is unique.

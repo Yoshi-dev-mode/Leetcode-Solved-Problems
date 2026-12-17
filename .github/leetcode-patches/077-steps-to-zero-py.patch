@@ -1,0 +1,15 @@
+Subject: docs(steps-to-zero): explain why halving even numbers yields O(log n) iterations
+
+diff --git a/python/Easy/1342-number-of-steps-to-reduce-a-number-to-zero.py b/python/Easy/1342-number-of-steps-to-reduce-a-number-to-zero.py
+--- a/python/Easy/1342-number-of-steps-to-reduce-a-number-to-zero.py
++++ b/python/Easy/1342-number-of-steps-to-reduce-a-number-to-zero.py
+@@ -20,6 +20,9 @@ class Solution(object):
+         # Explanation: 14 → 7 → 6 → 3 → 2 → 1 → 0  (6 steps)
+         
+         c = 0
++        # Binary insight: subtracting 1 clears the lowest set bit (1 -> 0),
++        # and dividing by 2 shifts right by 1 bit. Each bit takes at most
++        # 2 operations, so total steps are O(log num) in O(1) space.
+         while num > 0:
+             if num % 2 == 0:
+                 num //= 2    # use integer division

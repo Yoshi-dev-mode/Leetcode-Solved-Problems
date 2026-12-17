@@ -1,0 +1,15 @@
+Subject: docs(top-k-frequent): explain why a size-k min-heap beats sorting all unique values
+
+diff --git a/C++/Medium/347-top-k-frequent-elements.cpp b/C++/Medium/347-top-k-frequent-elements.cpp
+--- a/C++/Medium/347-top-k-frequent-elements.cpp
++++ b/C++/Medium/347-top-k-frequent-elements.cpp
+@@ -261,6 +261,9 @@ public:
+ 
+         // Go through every number and its frequency
+         // stored inside the unordered_map.
++        // Min-heap invariant: capping heap size at `k` evicts the smallest
++        // frequency whenever size > k, so the top k frequencies remain.
++        // Each heap op costs O(log k), giving O(n log k) instead of O(n log n).
+         for(auto& pair: frequency){ // first : second
+ 
+             // pair.first is the number

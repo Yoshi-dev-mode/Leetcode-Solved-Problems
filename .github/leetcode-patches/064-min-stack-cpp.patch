@@ -1,0 +1,15 @@
+Subject: docs(min-stack): explain why <= on minStack push preserves duplicate minimums
+
+diff --git a/C++/Medium/155-min-stack.cpp b/C++/Medium/155-min-stack.cpp
+--- a/C++/Medium/155-min-stack.cpp
++++ b/C++/Medium/155-min-stack.cpp
+@@ -60,6 +60,9 @@ public:
+         st.push(value);
+ 
+         // Update the minimum stack if necessary.
++        // Using `<=` (not `<`) is essential for duplicate minimums: if `2` is
++        // pushed twice and popped once, `minStack` still retains the second `2`
++        // so `getMin()` stays accurate in O(1) time.
+         if (minStack.empty() || value <= minStack.top()) {
+             minStack.push(value);
+         }

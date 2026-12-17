@@ -1,0 +1,15 @@
+Subject: docs(two-sum-ii): explain why sorted order lets two pointers discard a full row or column
+
+diff --git a/C++/Medium/167-two-sum-II-input-array-is-sorted.cpp b/C++/Medium/167-two-sum-II-input-array-is-sorted.cpp
+--- a/C++/Medium/167-two-sum-II-input-array-is-sorted.cpp
++++ b/C++/Medium/167-two-sum-II-input-array-is-sorted.cpp
+@@ -50,6 +50,9 @@ public:
+         int right = numbers.size() - 1;
+ 
+         // Continue until the two pointers meet.
++        // Monotonic two-pointer invariant: when `sum < target`, `numbers[left]`
++        // paired with any index < right is even smaller, so advancing `left`
++        // safely eliminates all those pairs in O(1) (and symmetrically for `right`).
+         while (left < right)
+         {
+             // Calculate the sum of the two values.

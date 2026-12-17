@@ -1,0 +1,15 @@
+Subject: docs(find-difference-cpp): explain why the first negative count identifies the added letter
+
+diff --git a/C++/Easy/389-find-the-difference.cpp b/C++/Easy/389-find-the-difference.cpp
+--- a/C++/Easy/389-find-the-difference.cpp
++++ b/C++/Easy/389-find-the-difference.cpp
+@@ -39,6 +39,9 @@ public:
+         }
+ 
+         // Subtract the occurrences of each character in string t.
++        // Because `t` has every character of `s` plus exactly one extra letter,
++        // decrementing counts as we scan `t` drops only the added character
++        // below 0 (even when that character already appeared in `s`).
+         for (int ch : t) {
+ 
+             // Decrease the frequency of the current character.

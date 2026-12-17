@@ -1,0 +1,15 @@
+Subject: docs(students-lunch): explain why unableToEat == q.size() guarantees deadlock
+
+diff --git a/C++/Easy/1700-number-of-students-unable-to-eat-lunch.cpp b/C++/Easy/1700-number-of-students-unable-to-eat-lunch.cpp
+--- a/C++/Easy/1700-number-of-students-unable-to-eat-lunch.cpp
++++ b/C++/Easy/1700-number-of-students-unable-to-eat-lunch.cpp
+@@ -44,6 +44,9 @@ public:
+         int i = 0;
+ 
+         // Continue while students remain and not everyone has refused.
++        // Termination invariant: `unableToEat` counts consecutive rotations
++        // without a match. Once it equals `q.size()`, every remaining student
++        // has rejected the top sandwich, so no further progress is possible.
+         while (!q.empty() && unableToEat < q.size()) {
+ 
+             // Check whether the front student prefers the current sandwich.

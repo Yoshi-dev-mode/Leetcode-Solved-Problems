@@ -1,0 +1,15 @@
+Subject: docs(valid-parentheses-cpp): explain LIFO matching and the final empty-stack check
+
+diff --git a/C++/Easy/20-valid-parentheses.cpp b/C++/Easy/20-valid-parentheses.cpp
+--- a/C++/Easy/20-valid-parentheses.cpp
++++ b/C++/Easy/20-valid-parentheses.cpp
+@@ -39,6 +39,9 @@ public:
+     {
+         stack<char> st; // Makes a stack 
+ 
++        // Stack (LIFO) invariant: the most recently opened bracket must be
++        // closed first. Checking `st.empty()` at the end catches unclosed
++        // openers like "((", while checking it before `top()` catches ")".
+         for (char c : s)
+         {
+             // Store opening brackets in the stack.

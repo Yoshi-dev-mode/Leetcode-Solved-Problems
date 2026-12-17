@@ -1,0 +1,15 @@
+Subject: docs(array-inventory): explain O(1) index access vs O(n) middle insertion on Python lists
+
+diff --git a/python/Easy/LaboratoryActivity#1_Group#3_modified.py b/python/Easy/LaboratoryActivity#1_Group#3_modified.py
+--- a/python/Easy/LaboratoryActivity#1_Group#3_modified.py
++++ b/python/Easy/LaboratoryActivity#1_Group#3_modified.py
+@@ -90,6 +90,9 @@ class Inventory:
+         """Insert a stock quantity at a specific index."""
+ 
+         # A position equal to len(items) is also valid
++        # Dynamic-array complexity note: `access(i)` and `append()` are O(1)
++        # (amortized for append), whereas `insert(pos, x)` and `pop(pos)` in
++        # the middle shift all trailing elements, taking O(n) time.
+         if 0 <= position <= len(self.items):
+             self.items.insert(position, quantity)
+ 

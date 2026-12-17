@@ -1,0 +1,15 @@
+Subject: docs(middle-linked-list): explain why 2x speed lands slow on the second middle node
+
+diff --git a/C++/Easy/876-middle-of-the-linked-list.cpp b/C++/Easy/876-middle-of-the-linked-list.cpp
+--- a/C++/Easy/876-middle-of-the-linked-list.cpp
++++ b/C++/Easy/876-middle-of-the-linked-list.cpp
+@@ -41,6 +41,9 @@ public:
+         ListNode* fast = head;
+ 
+         // Continue while fast can safely move two nodes.
++        // Fast-and-slow invariant: `fast` moves 2 nodes for every 1 node of
++        // `slow`. On odd length (1->2->3), fast stops at 3 and slow at 2;
++        // on even length (1->2->3->4), fast reaches nullptr and slow lands at 3.
+         while (fast != nullptr && fast->next != nullptr) {
+             // Move slow forward by one node.
+             slow = slow->next;

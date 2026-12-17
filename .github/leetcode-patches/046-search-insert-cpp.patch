@@ -1,0 +1,15 @@
+Subject: docs(search-insert-cpp): explain why left converges to the lower-bound index
+
+diff --git a/C++/Easy/35-search-insert-position.cpp b/C++/Easy/35-search-insert-position.cpp
+--- a/C++/Easy/35-search-insert-position.cpp
++++ b/C++/Easy/35-search-insert-position.cpp
+@@ -11,6 +11,9 @@ public:
+         int right = nums.size() - 1;
+ 
+         // Perform binary search
++        // Binary-search invariant: every index < left holds values < target,
++        // and every index > right holds values > target. When the loop ends
++        // with left > right, `left` is the exact insertion position.
+         while (left <= right) {
+ 
+             // Find the middle index

@@ -1,0 +1,15 @@
+Subject: docs(word-pattern-cpp): explain the final length check after stream extraction
+
+diff --git a/C++/Easy/290-word-pattern.cpp b/C++/Easy/290-word-pattern.cpp
+--- a/C++/Easy/290-word-pattern.cpp
++++ b/C++/Easy/290-word-pattern.cpp
+@@ -46,6 +46,9 @@ public:
+         int i = 0;
+ 
+         // Read each word from the string.
++        // Streaming words with `stringstream` avoids allocating a word vector.
++        // Notice two length guards are needed: `i >= pattern.length()` catches
++        // extra words, and `i == pattern.length()` at the end catches fewer words.
+         while (ss >> word) {
+ 
+             // If there are more words than pattern characters,

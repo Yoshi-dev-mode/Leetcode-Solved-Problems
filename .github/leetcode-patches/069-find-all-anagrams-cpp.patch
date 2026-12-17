@@ -1,0 +1,15 @@
+Subject: docs(find-all-anagrams): explain O(1) 26-letter vector comparison in a fixed window
+
+diff --git a/C++/Medium/438-find-all-anagrams-in-a-string.cpp b/C++/Medium/438-find-all-anagrams-in-a-string.cpp
+--- a/C++/Medium/438-find-all-anagrams-in-a-string.cpp
++++ b/C++/Medium/438-find-all-anagrams-in-a-string.cpp
+@@ -77,6 +77,9 @@ public:
+         }
+ 
+         // Slide the window one character at a time.
++        // Fixed-size sliding window of length `n2`: each step updates 2 counts
++        // and compares two 26-element vectors in O(26) = O(1), yielding
++        // O(n1) total time and O(1) extra space.
+         for (int right = n2; right < n1; right++) {
+ 
+             // Add the new character entering the window.

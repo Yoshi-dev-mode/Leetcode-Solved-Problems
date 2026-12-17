@@ -1,0 +1,15 @@
+Subject: docs(single-number-cpp): explain XOR commutativity and self-cancellation
+
+diff --git a/C++/Easy/136-single-number.cpp b/C++/Easy/136-single-number.cpp
+--- a/C++/Easy/136-single-number.cpp
++++ b/C++/Easy/136-single-number.cpp
+@@ -45,6 +45,9 @@ public:
+         int result = 0;
+ 
+         // Traverse every element in the array.
++        // Bitwise XOR properties: a ^ a = 0, a ^ 0 = a, and order does not
++        // matter (commutative + associative). Every paired number cancels to 0
++        // regardless of position, leaving the unique number in O(1) space.
+         for (int num : nums) {
+ 
+             // XOR the current number with result.

@@ -1,0 +1,15 @@
+Subject: docs(eval-rpn): explain why operand pop order matters for subtraction and division
+
+diff --git a/C++/Medium/150-evaluate-reverse-polish-notation.cpp b/C++/Medium/150-evaluate-reverse-polish-notation.cpp
+--- a/C++/Medium/150-evaluate-reverse-polish-notation.cpp
++++ b/C++/Medium/150-evaluate-reverse-polish-notation.cpp
+@@ -74,6 +74,9 @@ public:
+                  * num1 = 2 -> right
+                  * num2 = 4 -> left
+                  */
++                // Operand order is critical for non-commutative ops (- and /):
++                // the stack's top (`num1`) is the RIGHT operand and the next
++                // popped value (`num2`) is the LEFT operand, so compute num2 op num1.
+                 int num1 = st.top();
+                 st.pop();
+ 

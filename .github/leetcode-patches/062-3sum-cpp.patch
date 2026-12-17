@@ -1,0 +1,16 @@
+Subject: docs(3sum): explain sorting, positive early exit, and duplicate-skipping invariants
+
+diff --git a/C++/Medium/15-3Sum.cpp b/C++/Medium/15-3Sum.cpp
+--- a/C++/Medium/15-3Sum.cpp
++++ b/C++/Medium/15-3Sum.cpp
+@@ -17,6 +17,10 @@ public:
+         sort(nums.begin(), nums.end());
+ 
+         // Fix one number at a time using i.
++        // Sorting enables three key optimizations in O(n^2) total time:
++        // 1) if nums[i] > 0, no three remaining numbers can sum to 0;
++        // 2) two-pointer scan finds pairs for -nums[i] in O(n);
++        // 3) skipping equal adjacent values prevents duplicate triplets.
+         for (int i = 0; i < nums.size(); i++)
+         {
+             // Since the array is sorted, if nums[i] is positive,

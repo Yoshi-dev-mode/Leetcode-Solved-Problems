@@ -1,0 +1,15 @@
+Subject: docs(remove-duplicates-sorted): explain why sorted order enables O(1)-space compaction
+
+diff --git a/C++/Easy/26-remove-duplicates-from-sorted-array.cpp b/C++/Easy/26-remove-duplicates-from-sorted-array.cpp
+--- a/C++/Easy/26-remove-duplicates-from-sorted-array.cpp
++++ b/C++/Easy/26-remove-duplicates-from-sorted-array.cpp
+@@ -46,6 +46,9 @@ public:
+ 
+         // Start from the second element and compare
+         // each element with the previous element.
++        // Partition invariant: nums[0..j-1] always holds the unique elements
++        // found so far in sorted order. Because duplicates are adjacent in a
++        // sorted array, comparing nums[i] with nums[i - 1] suffices in O(1) space.
+         for (int i = 1; i < nums.size(); i++) {
+ 
+             // If the current element is different from

@@ -1,0 +1,15 @@
+Subject: docs(array-intersection): explain why erasing matched keys deduplicates the result
+
+diff --git a/C++/Easy/349-intersection-of-two-arrays.cpp b/C++/Easy/349-intersection-of-two-arrays.cpp
+--- a/C++/Easy/349-intersection-of-two-arrays.cpp
++++ b/C++/Easy/349-intersection-of-two-arrays.cpp
+@@ -43,6 +43,9 @@ public:
+         vector<int> res;
+ 
+         // Traverse nums2 and check whether each element exists in s.
++        // Deduplication trick: erasing each matched value from `s` ensures
++        // repeated occurrences in nums2 are only added to `res` once, avoiding
++        // a second output set while keeping average time O(n + m).
+         for (int i = 0; i < nums2.size(); i++) {
+ 
+             // count() returns 1 if the element exists, otherwise 0.

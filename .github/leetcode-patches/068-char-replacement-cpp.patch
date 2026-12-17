@@ -1,0 +1,16 @@
+Subject: docs(char-replacement): explain window validity formula and why maxFreq need not shrink
+
+diff --git a/C++/Medium/424-longest-repeating-character-replacement.cpp b/C++/Medium/424-longest-repeating-character-replacement.cpp
+--- a/C++/Medium/424-longest-repeating-character-replacement.cpp
++++ b/C++/Medium/424-longest-repeating-character-replacement.cpp
+@@ -16,6 +16,10 @@ public:
+ 
+             maxFreq = max(maxFreq, freq[s[right] - 'A']);
+ 
++            // Window validity: `(windowLen - maxFreq)` is the fewest edits needed
++            // to make all chars in the window match the majority char. `maxFreq`
++            // never needs to be decremented when shrinking because a smaller
++            // frequency cannot produce a strictly longer valid window.
+             while((right - left + 1) - maxFreq > k){
+                 freq[s[left] - 'A']--;
+                 left++;

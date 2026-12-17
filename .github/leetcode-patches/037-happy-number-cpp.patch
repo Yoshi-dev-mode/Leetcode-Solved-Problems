@@ -1,0 +1,15 @@
+Subject: docs(happy-number): explain why revisiting any sum guarantees an infinite cycle
+
+diff --git a/C++/Easy/202-happy-number.cpp b/C++/Easy/202-happy-number.cpp
+--- a/C++/Easy/202-happy-number.cpp
++++ b/C++/Easy/202-happy-number.cpp
+@@ -42,6 +42,9 @@ public:
+         unordered_set<int> s;
+ 
+         // Continue calculating until n becomes 1.
++        // Cycle-detection invariant: the digit-square sum is deterministic,
++        // so repeating any previously seen value traps the sequence in a loop
++        // that can never reach 1 (e.g., 2 -> 4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4).
+         while (n != 1)
+         {
+             // Stores the sum of the squares of the digits.

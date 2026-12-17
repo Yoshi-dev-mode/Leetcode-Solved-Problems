@@ -1,0 +1,15 @@
+Subject: docs(perfect-binary-tree): explain why every leaf must lie at the same depth d
+
+diff --git a/python/binary_trees/perfect-binary-tree.py b/python/binary_trees/perfect-binary-tree.py
+--- a/python/binary_trees/perfect-binary-tree.py
++++ b/python/binary_trees/perfect-binary-tree.py
+@@ -20,6 +20,9 @@ def is_perfect(root, d, level=0):
+         return True
+ 
+     # check the presence of leaves
++    # Perfect binary tree invariant: all internal nodes have 2 children AND
++    # every leaf sits at the exact same depth `d` (so a perfect tree of
++    # height `d` always contains exactly 2^d - 1 nodes).
+     if root.left is None and root.right is None:
+         return d == level + 1
+ 

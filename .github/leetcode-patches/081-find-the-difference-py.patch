@@ -1,0 +1,15 @@
+Subject: docs(find-difference-py): explain ASCII sum cancellation in O(n) time and O(1) space
+
+diff --git a/python/Easy/389-find-the-difference.py b/python/Easy/389-find-the-difference.py
+--- a/python/Easy/389-find-the-difference.py
++++ b/python/Easy/389-find-the-difference.py
+@@ -13,6 +13,9 @@ class Solution(object):
+         """
+ 
+         # Calculate the sum of Unicode values of characters in s
++        # Algebraic cancellation: every character shared by `s` and `t` adds
++        # the same Unicode code point to both sums, so `sum_t - sum_s` isolates
++        # the single added character in O(n) time and O(1) space (Python ints never overflow).
+         sum_s = sum(ord(char) for char in s)
+ 
+         # Calculate the sum of Unicode values of characters in t

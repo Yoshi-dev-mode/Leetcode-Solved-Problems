@@ -1,0 +1,15 @@
+Subject: docs(preorder-py): explain root-left-right order and list-concatenation trade-off
+
+diff --git a/python/Easy/144-binary-tree-preorder-traversal.py b/python/Easy/144-binary-tree-preorder-traversal.py
+--- a/python/Easy/144-binary-tree-preorder-traversal.py
++++ b/python/Easy/144-binary-tree-preorder-traversal.py
+@@ -47,6 +47,9 @@ class Solution(object):
+             return []
+ 
+         # Step 1: Visit the root first.
++        # Pre-order visits Root -> Left -> Right, which naturally mirrors
++        # top-down tree construction/serialization. Note: concatenating new
++        # lists at each node can take O(n^2) on skewed trees; a shared list is O(n).
+         res = [root.val]
+ 
+         # Step 2: Collect values from the left subtree.

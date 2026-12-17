@@ -1,0 +1,15 @@
+Subject: docs(guess-number): explain overflow-safe midpoint and monotonic feedback
+
+diff --git a/C++/Easy/374-guess-number-higher-or-lower.cpp b/C++/Easy/374-guess-number-higher-or-lower.cpp
+--- a/C++/Easy/374-guess-number-higher-or-lower.cpp
++++ b/C++/Easy/374-guess-number-higher-or-lower.cpp
+@@ -16,6 +16,9 @@ public:
+         int right = n;
+ 
+         // Continue searching until the number is found
++        // Binary search works because `guess(mid)` is monotonic across [1, n].
++        // Computing `left + (right - left) / 2` avoids 32-bit overflow when
++        // `left + right` exceeds INT_MAX (e.g., n = 2^31 - 1).
+         while (left <= right) {
+ 
+             // Find the middle number

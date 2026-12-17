@@ -1,0 +1,15 @@
+Subject: docs(full-binary-tree): explain the 0-or-2-children invariant of a full binary tree
+
+diff --git a/python/binary_trees/full-binary-tree.py b/python/binary_trees/full-binary-tree.py
+--- a/python/binary_trees/full-binary-tree.py
++++ b/python/binary_trees/full-binary-tree.py
+@@ -19,6 +19,9 @@ def isFullTree(root):
+     if root.leftChild is None and root.rightChild is None:
+         return True
+ 
++    # Full (strict) binary tree invariant: every node has either 0 children
++    # (leaf) or 2 children (internal). If a node has exactly 1 child, none
++    # of the branches match and the function falls through (falsy).
+     if root.leftChild is not None and root.rightChild is not None:
+         return (isFullTree(root.leftChild) and isFullTree(root.rightChild)) 
+ 

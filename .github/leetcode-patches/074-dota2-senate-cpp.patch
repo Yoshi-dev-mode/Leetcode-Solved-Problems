@@ -1,0 +1,15 @@
+Subject: docs(dota2-senate): explain why greedy banning and pushing index + n models round-robin turns
+
+diff --git a/C++/Medium/649-dota2-senate.cpp b/C++/Medium/649-dota2-senate.cpp
+--- a/C++/Medium/649-dota2-senate.cpp
++++ b/C++/Medium/649-dota2-senate.cpp
+@@ -48,6 +48,9 @@ public:
+         }
+ 
+         // Continue while both parties still have active senators.
++        // Greedy + two-queue simulation: the senator with the smaller index
++        // acts first and bans the next opposing senator. Re-queuing the winner
++        // at `index + n` preserves exact turn order for the following round.
+         while (!radiant.empty() && !dire.empty()) {
+ 
+             // Get the indices of the next Radiant and Dire senators.

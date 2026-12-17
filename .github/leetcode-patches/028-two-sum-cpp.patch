@@ -1,0 +1,16 @@
+Subject: docs(two-sum-cpp): explain why checking complement before insert avoids self-pairing
+
+diff --git a/C++/Easy/1-two-sum.cpp b/C++/Easy/1-two-sum.cpp
+--- a/C++/Easy/1-two-sum.cpp
++++ b/C++/Easy/1-two-sum.cpp
+@@ -15,6 +15,10 @@ public:
+         // This allows us to check for a required number in O(1) average time.
+         unordered_map<int, int> map;
+ 
++        // One-pass hash-map invariant: `map` only contains indices < i.
++        // Checking `target - nums[i]` before inserting nums[i] prevents
++        // pairing an element with itself (e.g., nums[i] = 3 for target 6)
++        // and cuts lookup time from O(n^2) brute force down to O(n) average.
+         for (int i = 0; i < nums.size(); i++)
+         {
+             // Calculate the number needed to reach the target.

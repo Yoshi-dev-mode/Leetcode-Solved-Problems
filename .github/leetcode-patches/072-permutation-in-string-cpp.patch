@@ -1,0 +1,15 @@
+Subject: docs(permutation-in-string): explain why a permutation is just an anagram window of length |s1|
+
+diff --git a/C++/Medium/567-permutation-in-string.cpp b/C++/Medium/567-permutation-in-string.cpp
+--- a/C++/Medium/567-permutation-in-string.cpp
++++ b/C++/Medium/567-permutation-in-string.cpp
+@@ -94,6 +94,9 @@ public:
+          * Instead of recounting every character, update
+          * the frequencies as the window moves.
+          */
++        // Key insight: a substring of `s2` is a permutation of `s1` iff its
++        // length is `n1` and its 26-letter frequency vector matches `answer`.
++        // Sliding by 1 char per step checks all windows in O(n2) time.
+         for (int right = n1; right < n2; right++) {
+ 
+             // Add the new character entering the window.

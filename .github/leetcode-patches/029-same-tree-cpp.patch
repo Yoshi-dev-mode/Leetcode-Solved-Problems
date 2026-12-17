@@ -1,0 +1,15 @@
+Subject: docs(same-tree-cpp): explain base-case ordering and short-circuit recursion
+
+diff --git a/C++/Easy/100-same-tree.cpp b/C++/Easy/100-same-tree.cpp
+--- a/C++/Easy/100-same-tree.cpp
++++ b/C++/Easy/100-same-tree.cpp
+@@ -15,6 +15,9 @@ struct TreeNode {
+ class Solution {
+ public:
+     bool isSameTree(TreeNode* p, TreeNode* q) {
++        // Base-case order matters: check `both nullptr` before `either nullptr`
++        // so matching empty leaves return true. Below, C++ `&&` short-circuits
++        // right-subtree traversal as soon as a left-subtree mismatch is found.
+         if(p == nullptr && q == nullptr){
+             return true;
+         }

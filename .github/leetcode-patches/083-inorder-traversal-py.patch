@@ -1,0 +1,15 @@
+Subject: docs(inorder-py): explain left-root-right order and sorted BST output
+
+diff --git a/python/Easy/94-binary-tree-inorder-traversal.py b/python/Easy/94-binary-tree-inorder-traversal.py
+--- a/python/Easy/94-binary-tree-inorder-traversal.py
++++ b/python/Easy/94-binary-tree-inorder-traversal.py
+@@ -51,6 +51,9 @@ class Solution(object):
+         res = []
+ 
+         # Step 1: Visit the left subtree.
++        # In-order visits Left -> Root -> Right; on a Binary Search Tree,
++        # this emits all node values in non-decreasing sorted order.
++        # Using a shared accumulator list avoids O(n^2) copying on skewed trees.
+         res += self.inorderTraversal(root.left)
+ 
+         # Step 2: Visit the current node.

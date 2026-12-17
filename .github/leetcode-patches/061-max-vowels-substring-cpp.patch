@@ -1,0 +1,15 @@
+Subject: docs(max-vowels-substring): explain O(1) fixed-window updates vs O(n*k) recounting
+
+diff --git a/C++/Medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length.cpp b/C++/Medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length.cpp
+--- a/C++/Medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length.cpp
++++ b/C++/Medium/1456-maximum-number-of-vowels-in-a-substring-of-given-length.cpp
+@@ -143,6 +143,9 @@ public:
+         }
+ 
+         // Slide the window through the rest of the string
++        // Fixed-window invariant: after processing index `i`, `count` is the
++        // exact vowel count of s[i - k + 1 .. i]. Updating only the entering
++        // and leaving chars cuts time from O(n * k) down to O(n).
+         for (int i = k; i < s.size(); i++)
+         {
+             // Add the new character entering the window

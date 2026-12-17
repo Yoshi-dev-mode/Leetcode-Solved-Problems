@@ -1,0 +1,15 @@
+Subject: docs(max-depth-cpp): explain post-order DFS and call-stack space trade-off
+
+diff --git a/C++/Easy/104-maximum-depth-of-binary-tree.cpp b/C++/Easy/104-maximum-depth-of-binary-tree.cpp
+--- a/C++/Easy/104-maximum-depth-of-binary-tree.cpp
++++ b/C++/Easy/104-maximum-depth-of-binary-tree.cpp
+@@ -32,6 +32,9 @@ public:
+     int maxDepth(TreeNode* root) {
+ 
+         // Base case: An empty tree has a depth of 0.
++        // Post-order DFS: both child subtrees return their depths before the
++        // parent computes 1 + max(left, right). A leaf gets 0 from both null
++        // children and returns 1. Stack space is O(log n) balanced, O(n) skewed.
+         if (root == nullptr) {
+             return 0;
+         }

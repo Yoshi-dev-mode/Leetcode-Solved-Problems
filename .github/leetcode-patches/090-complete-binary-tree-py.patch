@@ -1,0 +1,15 @@
+Subject: docs(complete-binary-tree): explain why heap-style 2i+1 / 2i+2 indexing detects gaps
+
+diff --git a/python/binary_trees/complete-binary-tree.py b/python/binary_trees/complete-binary-tree.py
+--- a/python/binary_trees/complete-binary-tree.py
++++ b/python/binary_trees/complete-binary-tree.py
+@@ -20,6 +20,9 @@ def is_complete(root, index, numberNodes):
+     if root is None:
+         return True
+ 
++    # Array/heap-index invariant: in a complete binary tree with `N` nodes,
++    # assigning left = 2*i + 1 and right = 2*i + 2 maps every node to a
++    # contiguous index in [0, N - 1]; any gap forces some node's index >= N.
+     if index >= numberNodes:
+         return False
+ 

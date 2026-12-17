@@ -1,0 +1,15 @@
+Subject: docs(recent-calls): explain why strictly increasing t makes queue pruning amortized O(1)
+
+diff --git a/C++/Easy/933-number-of-recent-calls.cpp b/C++/Easy/933-number-of-recent-calls.cpp
+--- a/C++/Easy/933-number-of-recent-calls.cpp
++++ b/C++/Easy/933-number-of-recent-calls.cpp
+@@ -49,6 +49,9 @@ public:
+         int lowerBound = t - 3000;
+ 
+         // Step 3: Remove timestamps outside the valid interval.
++        // Monotonic timestamps guarantee older calls sit at the front of `q`.
++        // Each timestamp is enqueued once and dequeued at most once, so `ping`
++        // runs in amortized O(1) time and O(W) space (W <= 3001).
+         while (!q.empty() && q.front() < lowerBound) {
+             q.pop();
+         }

@@ -1,0 +1,15 @@
+Subject: docs(inorder-cpp): explain left-root-right order and its BST sorting property
+
+diff --git a/C++/Easy/94-binary-tree-inorder-traversal.cpp b/C++/Easy/94-binary-tree-inorder-traversal.cpp
+--- a/C++/Easy/94-binary-tree-inorder-traversal.cpp
++++ b/C++/Easy/94-binary-tree-inorder-traversal.cpp
+@@ -60,6 +60,9 @@ public:
+         vector<int> res;
+ 
+         // Step 1: Traverse the left subtree.
++        // In-order visits Left -> Root -> Right; on a Binary Search Tree this
++        // yields values in ascending sorted order. Passing a single `res` by
++        // reference in a helper avoids copying sub-vectors at each recursion.
+         vector<int> left = inorderTraversal(root->left);
+ 
+         // Append the left subtree's values to the result.

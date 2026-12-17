@@ -1,0 +1,15 @@
+Subject: docs(avl-tree): explain the four rotation cases that maintain O(log n) height
+
+diff --git a/python/binary_trees/AVL-implementation.py b/python/binary_trees/AVL-implementation.py
+--- a/python/binary_trees/AVL-implementation.py
++++ b/python/binary_trees/AVL-implementation.py
+@@ -26,6 +26,9 @@ class AVLTree(object):
+         root.height=1+max(self.getHeight(root.left),self.getHeight(root.right))
+ 
+         # Update the balance factor and balance the tree
++        # AVL self-balancing invariant: every node keeps |height(L) - height(R)| <= 1.
++        # After insertion, four imbalance shapes (LL, LR, RR, RL) are restored
++        # with 1 or 2 O(1) rotations, guaranteeing O(log n) search/insert/delete.
+         balanceFactor = self.getBalance(root)
+         if balanceFactor > 1:
+             if key < root.left.key:

@@ -1,0 +1,15 @@
+Subject: docs(circular-queue): explain modulo wrap-around and why tracking size avoids ambiguity
+
+diff --git a/C++/Medium/622-design-circular-queue.cpp b/C++/Medium/622-design-circular-queue.cpp
+--- a/C++/Medium/622-design-circular-queue.cpp
++++ b/C++/Medium/622-design-circular-queue.cpp
+@@ -55,6 +55,9 @@ public:
+             return false;
+ 
+         // Advance rear and wrap around when necessary.
++        // Modulo arithmetic wraps indices from `capacity - 1` back to `0`
++        // so fixed-array slots are reused in O(1). Tracking `size` explicitly
++        // distinguishes full from empty without wasting an extra sentinel slot.
+         rear = (rear + 1) % capacity;
+ 
+         // Store the value and update the element count.

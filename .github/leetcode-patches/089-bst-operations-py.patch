@@ -1,0 +1,15 @@
+Subject: docs(bst-operations): explain the BST ordering invariant and inorder-successor deletion
+
+diff --git a/python/binary_trees/binary-search-tree.py b/python/binary_trees/binary-search-tree.py
+--- a/python/binary_trees/binary-search-tree.py
++++ b/python/binary_trees/binary-search-tree.py
+@@ -45,6 +45,9 @@ def minValueNode(node):
+     return current
+ 
+ # Deleting a node
++# BST invariant: all keys in `root.left` are < `root.key` and all keys in
++# `root.right` are >= `root.key`. When deleting a node with two children,
++# replacing it with its inorder successor (`minValueNode(root.right)`) preserves order.
+ def deleteNode(root, key):
+ 
+     # Return if the tree is empty

@@ -1,0 +1,15 @@
+Subject: docs(unique-occurrences-cpp): explain the two-structure map-then-set pattern
+
+diff --git a/C++/Easy/1207-unique-number-of-occurrences.cpp b/C++/Easy/1207-unique-number-of-occurrences.cpp
+--- a/C++/Easy/1207-unique-number-of-occurrences.cpp
++++ b/C++/Easy/1207-unique-number-of-occurrences.cpp
+@@ -54,6 +54,9 @@ public:
+ 
+         // Step 2: Create a set to track previously encountered frequencies.
+         // A set allows us to check whether a frequency already exists.
++        // Classic two-pass hashing pattern: `frequency` compresses values into
++        // counts in O(n), then `seen` checks whether all counts are distinct
++        // in O(k) where k <= n is the number of unique values.
+         unordered_set<int> seen;
+ 
+         // Step 3: Examine the frequency of each distinct number.

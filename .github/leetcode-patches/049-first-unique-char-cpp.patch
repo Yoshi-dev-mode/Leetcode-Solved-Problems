@@ -1,0 +1,15 @@
+Subject: docs(first-unique-char): explain why two passes preserve original string order
+
+diff --git a/C++/Easy/387-first-unique-character-in-a-string.cpp b/C++/Easy/387-first-unique-character-in-a-string.cpp
+--- a/C++/Easy/387-first-unique-character-in-a-string.cpp
++++ b/C++/Easy/387-first-unique-character-in-a-string.cpp
+@@ -36,6 +36,9 @@ public:
+         }
+ 
+         // Step 2: Traverse the string in its original order.
++        // `unordered_map` does not preserve insertion order, so scanning `s`
++        // left-to-right in the second pass guarantees we return the earliest
++        // index whose total frequency is 1 in O(n) time.
+         for (int i = 0; i < s.length(); i++) {
+ 
+             // Check if the current character appears only once.

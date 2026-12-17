@@ -1,0 +1,15 @@
+Subject: docs(4sum-ii-cpp): explain meet-in-the-middle splitting from O(n^4) to O(n^2)
+
+diff --git a/C++/Medium/454-4Sum-II.cpp b/C++/Medium/454-4Sum-II.cpp
+--- a/C++/Medium/454-4Sum-II.cpp
++++ b/C++/Medium/454-4Sum-II.cpp
+@@ -42,6 +42,9 @@ public:
+         }
+ 
+         // Step 2: Check all pair sums from nums3 and nums4
++        // Meet-in-the-middle trade-off: splitting a + b + c + d == 0 into
++        // (a + b) == -(c + d) replaces four nested loops O(n^4) with two
++        // O(n^2) pair passes and O(n^2) hash-map space.
+         for (int c : nums3) {
+             for (int d : nums4) {
+ 

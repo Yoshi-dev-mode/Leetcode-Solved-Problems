@@ -1,0 +1,15 @@
+Subject: docs(isomorphic-strings-cpp): explain why two hash maps enforce a bijection
+
+diff --git a/C++/Easy/205-isomorphic-strings.cpp b/C++/Easy/205-isomorphic-strings.cpp
+--- a/C++/Easy/205-isomorphic-strings.cpp
++++ b/C++/Easy/205-isomorphic-strings.cpp
+@@ -40,6 +40,9 @@ public:
+         unordered_map<char, char> charTS;
+ 
+         // Traverse both strings simultaneously.
++        // Bijection invariant: `charST` ensures each char in s maps to only
++        // one char in t, while `charTS` prevents two distinct chars in s from
++        // colliding on the same char in t (e.g., s = "badc", t = "baba").
+         for (int i = 0; i < s.length(); i++) {
+ 
+             // Get the current characters from both strings.

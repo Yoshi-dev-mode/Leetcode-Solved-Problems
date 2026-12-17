@@ -1,0 +1,15 @@
+Subject: docs(car-fleet): explain why sorting closest-to-target first resolves fleet merges in one pass
+
+diff --git a/C++/Medium/853-car-fleet.cpp b/C++/Medium/853-car-fleet.cpp
+--- a/C++/Medium/853-car-fleet.cpp
++++ b/C++/Medium/853-car-fleet.cpp
+@@ -34,6 +34,9 @@ public:
+         // Stores the arrival times of distinct fleets.
+         stack<double> st;
+ 
++        // Monotonic arrival-time invariant: processing cars from closest to
++        // farthest ensures a trailing car merges into the fleet ahead iff its
++        // arrival time <= `st.top()`; only strictly slower cars start new fleets.
+         for (auto car : cars) {
+             int pos = car.first;
+             int spd = car.second;

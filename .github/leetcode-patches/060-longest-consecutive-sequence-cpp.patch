@@ -1,0 +1,15 @@
+Subject: docs(longest-consecutive-seq): explain why starting only at num-1-missing achieves O(n)
+
+diff --git a/C++/Medium/128-longest-consecutive-sequence.cpp b/C++/Medium/128-longest-consecutive-sequence.cpp
+--- a/C++/Medium/128-longest-consecutive-sequence.cpp
++++ b/C++/Medium/128-longest-consecutive-sequence.cpp
+@@ -43,6 +43,9 @@ public:
+         {
+             // If num - 1 does NOT exist, then num is the
+             // beginning of a consecutive sequence.
++        // Key O(n) insight: skipping any `num` that has `num - 1` in the set
++        // guarantees each streak is walked only once from its smallest element,
++        // and iterating over `set` (not `nums`) also avoids duplicate starts.
+             if (set.find(num - 1) == set.end())
+             {
+                 // Start counting from the current number.

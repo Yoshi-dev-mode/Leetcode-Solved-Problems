@@ -1,0 +1,15 @@
+Subject: docs(word-pattern-py): explain why zip needs an explicit length guard and two maps
+
+diff --git a/python/Easy/290-word-pattern.py b/python/Easy/290-word-pattern.py
+--- a/python/Easy/290-word-pattern.py
++++ b/python/Easy/290-word-pattern.py
+@@ -34,6 +34,9 @@ class Solution(object):
+         wTc = {}  # Word to character
+ 
+         # Pair each pattern character with its word
++        # Note: `zip()` stops at the shorter sequence, so the earlier length
++        # check is required. Maintaining both `cTw` and `wTc` enforces a
++        # one-to-one bijection (catching cases like pattern="ab", s="dog dog").
+         for char, word in zip(pattern, words):
+ 
+             # Check if the character maps to a different word

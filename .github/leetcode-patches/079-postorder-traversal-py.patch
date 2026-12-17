@@ -1,0 +1,15 @@
+Subject: docs(postorder-py): explain why post-order evaluates children before their parent
+
+diff --git a/python/Easy/145-binary-tree-postorder-traversal.py b/python/Easy/145-binary-tree-postorder-traversal.py
+--- a/python/Easy/145-binary-tree-postorder-traversal.py
++++ b/python/Easy/145-binary-tree-postorder-traversal.py
+@@ -60,6 +60,9 @@ class Solution(object):
+         result = []
+ 
+         # Step 1: Visit the entire left subtree.
++        # Post-order visits Left -> Right -> Root, ensuring both subtrees
++        # finish before the parent is processed (used for bottom-up tree DP
++        # and safe tree deletion). Appending to a shared list keeps time O(n).
+         result += self.postorderTraversal(root.left)
+ 
+         # Step 2: Visit the entire right subtree.

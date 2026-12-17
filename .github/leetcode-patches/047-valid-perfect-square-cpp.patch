@@ -1,0 +1,15 @@
+Subject: docs(perfect-square): explain the num/2 upper bound and long long overflow guard
+
+diff --git a/C++/Easy/367-valid-perfect-square.cpp b/C++/Easy/367-valid-perfect-square.cpp
+--- a/C++/Easy/367-valid-perfect-square.cpp
++++ b/C++/Easy/367-valid-perfect-square.cpp
+@@ -34,6 +34,9 @@ public:
+         int right = num / 2;
+ 
+         // Step 3: Continue searching while the range is valid.
++        // For any num >= 2, sqrt(num) <= num / 2, halving the search space.
++        // Casting `mid` to `long long` before squaring prevents 32-bit signed
++        // integer overflow when `mid` exceeds 46,340.
+         while (left <= right) {
+ 
+             // Find the middle number without overflow.

@@ -1,0 +1,15 @@
+Subject: docs(tree-traversals): contrast pre-order, in-order, and post-order visit timing
+
+diff --git a/python/binary_trees/preorder-inorder-postorder.py b/python/binary_trees/preorder-inorder-postorder.py
+--- a/python/binary_trees/preorder-inorder-postorder.py
++++ b/python/binary_trees/preorder-inorder-postorder.py
+@@ -4,6 +4,9 @@ class Node:
+         self.right = None
+         self.val = key
+ 
++    # The three DFS orders differ only in WHEN `self.val` is visited:
++    # Pre-order (Root-L-R) for copying, In-order (L-Root-R) for sorted BST
++    # output, and Post-order (L-R-Root) for bottom-up evaluation or deletion.
+     def traversePreOrder(self):
+         print(self.val, end=" ")
+         if self.left:

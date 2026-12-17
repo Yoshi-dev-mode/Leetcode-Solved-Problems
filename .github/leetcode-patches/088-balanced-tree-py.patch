@@ -1,0 +1,15 @@
+Subject: docs(balanced-tree-helper): explain how the mutable Height wrapper achieves O(n) DFS
+
+diff --git a/python/binary_trees/balanaced-binary-tree.py b/python/binary_trees/balanaced-binary-tree.py
+--- a/python/binary_trees/balanaced-binary-tree.py
++++ b/python/binary_trees/balanaced-binary-tree.py
+@@ -30,6 +30,9 @@ def isHeightBalanced(root, height):
+ 
+     # Recursively check whether the left subtree is balanced.
+     # Its height will be stored in left_height.height.
++    # Bottom-up O(n) pattern: passing a mutable `Height` object lets each
++    # recursive call return BOTH balance status and subtree height in one
++    # pass, avoiding repeated O(n) height recomputation at every node.
+     l = isHeightBalanced(root.left, left_height)
+ 
+     # Recursively check whether the right subtree is balanced.
