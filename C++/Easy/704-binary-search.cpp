@@ -14,6 +14,10 @@ using namespace std;
  *
  * Note:
  * The input array must be sorted in ascending order.
+ * If the target exists, it stays inside the inclusive range [left, right].
+ * On [1, 4, 6, 9], searching for 6 first checks index 1 (value 4).
+ * Discard indices 0 and 1, then check index 2 and return it.
+ * Use mid + 1 or mid - 1 because mid was already ruled out.
  */
 
 class Solution {
