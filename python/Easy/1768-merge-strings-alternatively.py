@@ -1,4 +1,8 @@
-# TIME AND SPACE COMPLEXITY = O(M+N)
+# LeetCode 1768: Merge Strings Alternately
+# At index i, append from word1 first and then word2, if each has a character.
+# Example: 'ab' and 'XYZ' produce 'aXbYZ': at i=2, only word2 has a character.
+# The loop uses OR so it keeps going after the shorter string runs out.
+# Time: O(m + n). Extra space: O(m + n) for the list before joining.
 
 class Solution(object):
     def mergeAlternately(self, word1, word2):
