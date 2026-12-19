@@ -1,5 +1,9 @@
-# TIME COMPLEXITY = O(n)
-# SPACE COMPLEXITY = O(1)
+# LeetCode 2239: Find Closest Number to Zero
+# Distance to zero is abs(value), so -2 and 2 both have distance 2.
+# On [-2, 2, 4], the strict '<' keeps -2 during the scan; the final
+# membership check finds +2 and returns it, as the problem requires.
+# The final membership check is at most one extra scan: O(n) time total.
+# Extra space: O(1).
 
 class Solution(object):
     def findClosestNumber(self, nums):
