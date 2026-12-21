@@ -57,6 +57,10 @@ public:
         // Store the maximum profit found so far.
         int maxProfit = 0;
 
+        // Invariant: minPrice is always the lowest price from days [0..i-1].
+        // Computing profit before updating minPrice guarantees we buy
+        // strictly before we sell (on [7, 1, 5, 3, 6, 4], minPrice drops
+        // to 1 at day 1 and locks in 6 - 1 = 5 at day 4).
         // Start from index 1 because prices[0] is already
         // used to initialize minPrice.
         for (int i = 1; i < prices.size(); i++)
