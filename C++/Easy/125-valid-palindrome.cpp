@@ -12,6 +12,10 @@ public:
         int left = 0;
         int right = s.size() - 1;
 
+        // Two-pointer invariant: every alphanumeric pair outside [left, right]
+        // already matched. Using `continue` after skipping one side re-checks
+        // `left < right` immediately, keeping indices valid even on strings
+        // with only punctuation. Runs in O(n) time and O(1) extra space.
         // Continue until the two pointers meet or cross
         while (left < right)
         {
