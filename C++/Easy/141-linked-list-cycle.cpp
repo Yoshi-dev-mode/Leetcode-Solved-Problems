@@ -35,6 +35,10 @@ public:
         ListNode* slow = head;
         ListNode* fast = head;
 
+        // Why they must meet: once both pointers enter a cycle of length C,
+        // fast closes the gap to slow by 1 node per step (2 - 1 = 1), so
+        // fast can never leap over slow and catches it within C steps.
+        // Checking both fast and fast->next prevents null dereference.
         // Continue while fast can safely move two steps.
         // If fast reaches nullptr, the list has no cycle.
         while (fast != nullptr && fast->next != nullptr) {
