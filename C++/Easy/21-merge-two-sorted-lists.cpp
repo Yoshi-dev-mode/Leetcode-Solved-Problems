@@ -41,6 +41,10 @@ public:
     // Merge two sorted linked lists and return the merged list.
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
 
+        // Using a stack-allocated dummy node removes special-case logic for
+        // setting the merged head. After the loop, at most one list still has
+        // nodes; since they are already sorted and linked, attaching them in
+        // O(1) finishes the merge (e.g., [1,2,4] + [1,3,4] -> [1,1,2,3,4,4]).
         // Dummy node acts as a temporary starting point.
         ListNode dummy(0);
 
