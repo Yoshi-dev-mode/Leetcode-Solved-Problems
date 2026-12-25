@@ -43,6 +43,9 @@ public:
         // Index 0 represents 'a', index 1 represents 'b', ..., 25 represents 'z'.
         int count[26] = {0}; // {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0.......}
 
+        // Key insight: because s and t have equal length, matching counts
+        // cancel out to 0 in a single pass—avoiding O(n log n) sorting.
+        // Subtracting 'a' maps 'a'..'z' to array indices 0..25.
         // Step 3 & 4:
         // Increment the count for characters in `s`
         // and decrement the count for characters in `t`.
