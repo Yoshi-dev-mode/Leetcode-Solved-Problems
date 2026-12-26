@@ -34,6 +34,10 @@ public:
         // non-zero element should be placed.
         int j = 0;
 
+        // Loop invariant: nums[0..j-1] holds all non-zeros seen so far in
+        // original order, and nums[j..i-1] holds only zeros. Swapping
+        // nums[i] with nums[j] advances the non-zero boundary in-place:
+        // [0, 1, 0, 3, 12] -> [1, 0, 0, 3, 12] -> [1, 3, 0, 0, 12] -> [1, 3, 12, 0, 0].
         // i scans through every element in the array.
         for (int i = 0; i < nums.size(); i++) {
 
