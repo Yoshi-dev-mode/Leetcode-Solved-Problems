@@ -34,6 +34,9 @@ class Solution(object):
             bool: True if the tree is balanced, False otherwise.
         """
 
+        # Key DSA insight: computing height top-down at every node revisits
+        # subtrees and degrades to O(n^2) on skewed trees. Returning -1 as a
+        # sentinel merges height + balance checks into one O(n) bottom-up pass.
         def getHeight(node):
             # BASE CASE:
             # An empty subtree has a height of 0.
