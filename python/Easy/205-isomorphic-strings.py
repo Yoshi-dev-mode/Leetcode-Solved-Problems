@@ -53,6 +53,9 @@ class Solution(object):
         if len(s) != len(t):
             return False
 
+        # Why two maps are needed: isomorphism requires a one-to-one bijection.
+        # For s = "badc", t = "baba", map_s alone would allow both 'b' and 'd'
+        # to map to 'b'; map_t catches that 'b' in t is already claimed by 'b'.
         # Initialize dictionaries for bidirectional mapping.
         map_s = {}  # Maps characters from s to t.
         map_t = {}  # Maps characters from t to s.
