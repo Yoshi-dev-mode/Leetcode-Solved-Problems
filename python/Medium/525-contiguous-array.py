@@ -6,6 +6,11 @@ class Solution(object):
         :rtype: int
         """
 
+        # Prefix-sum + hash-map insight (O(n) time, O(n) space):
+        # Mapping 0 -> -1 and 1 -> +1 turns "equal 0s and 1s" into "sum == 0".
+        # If the running sum repeats at indices j and i, nums[j+1..i] sums to 0.
+        # Seeding {0: -1} handles balanced prefixes starting at index 0, and
+        # keeping only the earliest index maximizes subarray length (i - j).
         # Stores the first index where each count appears
         count_map = {0: -1}
 
