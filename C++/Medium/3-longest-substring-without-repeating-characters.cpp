@@ -25,6 +25,10 @@ public:
 
             char currentVal = s[right];
 
+            // Sliding-window invariant: s[left..right-1] has all unique chars.
+            // The `>= left` guard ignores stale indices from before the window:
+            // on "abba", when right reaches the second 'a', left is already 2,
+            // so ignoring charIndex['a'] = 0 keeps left from jumping backward.
             // Check if the current character was previously encountered
             // within the current sliding window.
             if (charIndex.count(currentVal) && charIndex[currentVal] >= left) {
