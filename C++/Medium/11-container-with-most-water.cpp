@@ -54,6 +54,10 @@ public:
         // Store the maximum area found so far.
         int maxA = 0;
 
+        // Greedy proof: width (right - left) shrinks on every move. Pairing
+        // the shorter wall with any inner line cannot exceed its current
+        // height or width, so all other containers using that shorter wall
+        // are provably smaller and can be safely eliminated in O(1) per step.
         // Continue while the two pointers have not met.
         while (left < right)
         {
